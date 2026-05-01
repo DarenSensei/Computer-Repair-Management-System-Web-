@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Repair Invoicing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.png" alt="Computer Repair Logo">
+                <span>Daren's Computer Repair Shop</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="login.php" class="admin-btn">🔐 Admin Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section - Invoice Form -->
+    <section id="home">
+        <div class="container">
+            <div class="form-header">
+                <h1>Computer Repair Invoice Form</h1>
+                <p>Fill out the form below to generate your repair service invoice</p>
+            </div>
+
+            <form id="repairForm" action="pesos.php" method="POST">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <!-- Services Section -->
+                <div class="services-section">
+                    <div class="services-header">
+                        <label>Services *</label>
+                        <button type="button" class="add-service-btn" id="addServiceBtn">+ Add Service</button>
+                    </div>
+
+                    <div id="servicesContainer">
+                        <!-- First service item (default) -->
+                        <div class="service-item" data-index="0">
+                            <div class="service-item-header">
+                                <span class="service-number">Service 1</span>
+                                <button type="button" class="remove-service-btn" style="display: none;">✕ Remove</button>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Select Service *</label>
+                                <select name="services[0][type]" class="service-select" required>
+                                    <option value="">-- Select a Service --</option>
+                                    <option value="Board Repair - ₱3500">Board Repair - ₱3500</option>
+                                    <option value="Hardware Upgrade - ₱500">Hardware Upgrade - ₱500</option>
+                                    <option value="Screen Replacement - ₱2500">Screen Replacement - ₱2500</option>
+                                    <option value="Data Recovery - ₱1000">Data Recovery - ₱1000</option>
+                                    <option value="Operating System Installation - ₱850">Operating System Installation - ₱850</option>
+                                    <option value="Custom Service">Custom Service</option>
+                                </select>
+                            </div>
+
+                            <!-- Custom Service Fields -->
+                            <div class="custom-service-fields" style="display: none;">
+                                <div class="form-group">
+                                    <label>Custom Service Name *</label>
+                                    <input type="text" name="services[0][customName]" class="custom-service-name" placeholder="Enter service name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Custom Amount (₱) *</label>
+                                    <input type="number" name="services[0][customAmount]" class="custom-amount" placeholder="Enter amount" min="0" step="0.01">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Quantity *</label>
+                                <input type="number" name="services[0][quantity]" class="service-quantity" min="1" max="10" value="1" required>
+                            </div>
+
+                            <div class="service-subtotal">
+                                Subtotal: <span class="subtotal-amount">₱0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="Cash" required>
+                            <span>Cash</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="GCash">
+                            <span>GCash</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="Credit Card">
+                            <span>Credit Card</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Special Instructions / Device Issues *</label>
+                    <textarea id="comments" name="comments" rows="5" placeholder="Describe the problem with your device or any special instructions..." required></textarea>
+                </div>
+
+                <div class="estimate-box" id="estimateBox">
+                    <h3>Total Amount</h3>
+                    <p class="price" id="estimatedPrice">₱0.00</p>
+                </div>
+
+                <button type="submit" class="submit-btn">Generate Invoice</button>
+            </form>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                <span class="success-icon">✓</span>
+                <span>Invoice submitted successfully!</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container section-container">
+            <div class="section-header">
+                <h2>About Us</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Welcome to Daren's Computer Repair Shop</h3>
+                    <p>Your trusted partner for all computer repair and maintenance needs in Naga City. We specialize in providing professional, reliable, and affordable computer repair services for both individuals and businesses.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🔧</span>
+                            <div>
+                                <h4>Expert Technicians</h4>
+                                <p>Skilled professionals with years of experience in computer repair and maintenance</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <span class="feature-icon">⚡</span>
+                            <div>
+                                <h4>Fast Service</h4>
+                                <p>Quick turnaround time without compromising quality</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <span class="feature-icon">💰</span>
+                            <div>
+                                <h4>Affordable Prices</h4>
+                                <p>Competitive pricing with transparent quotations</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <div>
+                                <h4>Quality Service</h4>
+                                <p>We guarantee quality workmanship on all repairs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-section">
+                        <h3>Our Expertise</h3>
+                        <p>With extensive experience in computer hardware and software solutions, we've successfully served hundreds of satisfied customers in Naga City and surrounding areas. From simple OS installations to complex hardware repairs, we handle it all with professionalism and care.</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <h4>500+</h4>
+                                <p>Repairs Completed</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>5 Years</h4>
+                                <p>Experience</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>100%</h4>
+                                <p>Customer Satisfaction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container section-container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <div class="section-divider"></div>
+                <p>Comprehensive computer repair and maintenance solutions</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-category">
+                    <h3>🖥️ Operating System Services</h3>
+                    <ul class="service-list">
+                        <li>Fresh install of Windows OS (Win 7, 8, 10, 11) - 32 bit or 64 bit</li>
+                        <li>Format/Reformat</li>
+                        <li>Installing drivers / Reinstall and Update drivers</li>
+                        <li>Windows OS Activation (OEM)</li>
+                        <li>Windows OS Repair</li>
+                        <li>Windows Update</li>
+                    </ul>
+                </div>
+
+                <div class="service-category">
+                    <h3>🛠️ Hardware & Troubleshooting</h3>
+                    <ul class="service-list">
+                        <li>Fix System Hanged</li>
+                        <li>Blue Screen (BSOD) repair</li>
+                        <li>Blank screen / Black Screen fixes</li>
+                        <li>CMOS Checksum Error (Auto default date and time)</li>
+                        <li>Configure BIOS / UEFI</li>
+                        <li>Remove BIOS Password</li>
+                        <li>Remove Administrator Password</li>
+                        <li>No power issues</li>
+                        <li>Overheating (Auto shutdown or Auto Restart)</li>
+                    </ul>
+                </div>
+
+                <div class="service-category">
+                    <h3>💾 Data & Network Services</h3>
+                    <ul class="service-list">
+                        <li>Files Backup and Restore</li>
+                        <li>No Internet (LAN or Wireless LAN) fixes</li>
+                        <li>No Audio Sounds repair</li>
+                    </ul>
+                </div>
+
+                <div class="service-category">
+                    <h3>⚙️ Upgrades & Assembly</h3>
+                    <ul class="service-list">
+                        <li>Replacement & Upgrade Parts</li>
+                        <li>PC Build / Assemble</li>
+                        <li>Desktop or Laptop overall cleaning with repaste of thermal paste</li>
+                        <li>GPU REPASTE</li>
+                    </ul>
+                </div>
+
+                <div class="service-category bonus-services">
+                    <h3>🎁 FREE Services</h3>
+                    <ul class="service-list">
+                        <li>Free Installation of MS Office (2010 and 2019)</li>
+                        <li>Free Installation of Winrar, VLC media player</li>
+                        <li>Free Installation of Adobe Flash player, Adobe Photoshop CS6</li>
+                        <li>Free Installation of Google Chrome</li>
+                        <li><strong>FREE Check-up!</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h3>Need a specific service not listed?</h3>
+                <p>Contact us and we'll find a solution for your computer problems!</p>
+                <a href="#contact" class="cta-button">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container section-container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <div class="section-divider"></div>
+                <p>Get in touch with us for your computer repair needs</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Zone 2 Tapas Compound Balatas<br>Naga City</p>
+                            <p class="landmark">Nearest Landmark: Villa Ceceres Hotel</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p><a href="tel:09071395872">0907-139-5872</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <h4>Facebook</h4>
+                            <p><a href="https://facebook.com/darensensei" target="_blank">facebook.com/darensensei</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🗺️</div>
+                        <div class="contact-details">
+                            <h4>Google Maps</h4>
+                            <p><a href="https://maps.app.goo.gl/xjqdKd8GLMvkqcs69" target="_blank">View on Google Maps</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-map">
+                    <iframe 
+                        src="https://www.google.com/maps?q=Zone+2+Tapas+Compound+Balatas+Naga+City&output=embed" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="business-hours">
+                <h3>Business Hours</h3>
+                <div class="hours-grid">
+                    <div class="hours-item">
+                        <span class="day">Monday - Saturday</span>
+                        <span class="time">9:00 AM - 6:00 PM</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="day">Sunday</span>
+                        <span class="time">By Appointment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Daren's Computer Repair Shop. Professional Computer Repair Services.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Zone 2 Tapas Compound Balatas, Naga City | 0907-139-5872</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
